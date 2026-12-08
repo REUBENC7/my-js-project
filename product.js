@@ -31,7 +31,7 @@ export const products = [
     id: "chr-004",
     name: "desktop speakers",
     category: "audio",
-    image: "images/desktop-speaker.jpg",
+    image: "images/desktop-speakers.jpg",
     price: 45000,
     stock: 2,
     rating: { stars: 4.7, count: 62 }

@@ -14,19 +14,25 @@ header {
   background: #1f2937;
   color: white;
   padding: 16px 24px;
+  display: flex;
+  align-items: center;
 }
 
 main {
   display: grid;
   grid-template-columns: 1fr 300px;
+  grid-template-areas:
+    "filters cart"
+    "products products";
   gap: 24px;
   padding: 24px;
 }
 
 .filters {
-  grid-column: 1 / -1;
+  grid-area: filters;
   display: flex;
   gap: 12px;
+  align-items: center;
 }
 
 .filters input,
@@ -35,35 +41,108 @@ main {
   font-size: 1rem;
 }
 
+#products {
+  grid-area: products;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
-.product-card {
+.product-container {
   background: white;
   border-radius: 8px;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  height: 100%;
 }
 
-.product-card img {
+.product-image-container {
   width: 100%;
-  height: 160px;
-  object-fit: contain;
+  height: 180px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stock-badge {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.stock-in {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.stock-low {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.stock-out {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.product-name {
+  font-weight: bold;
+}
+
+.product-rating-container {
+  display: flex;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.product-price {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.add-to-cart-button {
+  margin-top: auto;
+  padding: 8px;
+  background: #1f2937;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-to-cart-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.cart-badge {
+  margin-left: auto;
+  background: white;
+  color: #1f2937;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: bold;
 }
 
 #cart {
+  grid-area: cart;
   background: white;
   border-radius: 8px;
   padding: 16px;
   align-self: start;
-}
-
-.out-of-stock {
-  color: #b91c1c;
-  font-weight: bold;
 }
