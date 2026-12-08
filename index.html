@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptop Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>WorkFrame</h1>
+  </header>
+
+  <main>
+    <section class="filters">
+      <input type="search" id="search" placeholder="Search product">
+      <select id="sort">
+        <option value="default">Sort by</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+        <option value="rating">Top rated</option>
+      </select>
+    </section>
+
+    <section id="products" class="product-grid"></section>
+
+    <aside id="cart">
+      <h2>Your cart</h2>
+      <div id="cart-items"></div>
+      <p id="cart-total"></p>
+    </aside>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
